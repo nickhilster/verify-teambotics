@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowmingo — Claim Checker Investigation · Verify</title>
+<meta name="description" content="A Claim Checker investigation of Flowmingo, the AI interview platform: its data, fairness and scale claims tested against the public record.">
+<style>
+  :root { --ink:#1a1a1a; --mut:#5a5a5a; --line:#ddd; --accent:#0b5394; --bg:#fdfdfa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kicker { font-family: Helvetica, Arial, sans-serif; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-size: 36px; margin: 0 0 8px; line-height: 1.15; }
+  h2 { font-size: 22px; margin: 34px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .standfirst { font-size: 18px; color: #333; }
+  .byline { font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; color: var(--mut); border-bottom: 3px double var(--ink); padding-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f0; font-family: Helvetica, Arial, sans-serif; font-size: 13px; }
+  .note { border: 1.5px solid var(--ink); background: #f6f6f3; padding: 12px 14px; margin: 18px 0; font-size: 15.5px; }
+  .note p { margin: 0 0 6px; } .note p:last-child { margin: 0; }
+  iframe.story { width: 100%; height: 640px; border: 1px solid var(--line); background:#fff; }
+  a { color: var(--accent); }
+  .dl { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: bold; }
+  footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 14px; font-size: 14px; color: var(--mut); }
+  .crumb { font-family: Helvetica, Arial, sans-serif; font-size: 13px; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumb"><a href="/">← Verify — all investigations</a></p>
+  <p class="kicker">Claim Checker Investigation</p>
+  <h1>Flowmingo: the claims, tested</h1>
+  <p class="standfirst">Flowmingo sells AI interviews that score job candidates. This investigation tests what the company says about its data practices, its fairness controls and its scale against what independent records show. On almost every claim, Flowmingo’s own pages are the only source there is.</p>
+  <p class="byline">Investigation by Instinct · Claim Checker Standard 1.0 · Assessed 2026-11-26 · Published by TeamBotics, 2026-11-26</p>
+
+  <h2>The bottom line</h2>
+  <p>Flowmingo’s own pages are the only source for almost every claim about its data practice, its fairness controls and its scale. Within the records checked, none of those claims was independently confirmed. That is a statement about those records, not a proof that no confirmation exists.</p>
+  <p>One claim needs follow-up: “Backed by Y Combinator”. The YC directory lists the founder’s other company, Homebase (Winter 2021), and no YC page for Flowmingo was found in two searches and one direct lookup. The investor list on Flowmingo’s pages matches Homebase’s investors — a carry-over is a hypothesis, unproven. The verdict stays “Self-reported only”.</p>
+  <p>What was <em>not</em> observed: any data flow, consent screen, interview, or scoring output. Every statement about where candidate data goes is “disclosed”, not “seen”. Nothing public tests Flowmingo’s own scoring — and Flowmingo itself states it has not commissioned a third-party bias audit.</p>
+
+  <h2>The verdict ledger</h2>
+  <table>
+    <tr><th style="width:8%">ID</th><th style="width:52%">Claim (from Flowmingo)</th><th style="width:22%">Verdict</th><th>Independent sources</th></tr>
+    <tr><td>C-1</td><td>No AI training on processed candidate data (DPA 2.5)</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-2</td><td>Own retained copy limited to security, QA, compliance</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-3</td><td>Data Contribution Program optional, hiring company not told</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-5</td><td>“GDPR-compliant, SOC 2”</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-6</td><td>Sub-processors listed in DPA Annex 2</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-7</td><td>Data transfers (Singapore, US, Vietnam, Nigeria)</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-8</td><td>“Get Discovered” shows one answer to other companies</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-9</td><td>Face, accent, tone not scored; emotion and eye-gaze analysis removed July 2026</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>C-10</td><td>Payment: no effect via report or polish; a paid retake is a new scored answer</td><td>Partially corroborated (offer mechanism only)</td><td>1</td></tr>
+    <tr><td>C-11</td><td>“Not a thin wrapper”; Gemini used for interviews and evaluation</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>N-1</td><td>“Backed by Y Combinator”</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>N-2</td><td>“4,000+ recruiting teams”, “1M+ candidates assessed a year”, trusted-by logos</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>N-3</td><td>“Candidates love us too” — review ratings</td><td>Partially corroborated</td><td>3</td></tr>
+    <tr><td>N-4</td><td>“A person makes the hiring decision” — the AI score never rejects or advances you</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>N-5</td><td>Fairness mechanics of the scoring</td><td>Self-reported only</td><td>0</td></tr>
+    <tr><td>N-6</td><td>Free for companies — “free forever”, “no catch”</td><td>Self-reported only</td><td>0</td></tr>
+  </table>
+  <p>The full report carries the evidence, the counter-evidence and the limits behind every verdict, including where the evidence cuts the other way: the strongest study of AI interview scoring found a transcript scorer outperforming human recruiters — using a different kind of system from the one Flowmingo describes.</p>
+
+  <h2>Read it</h2>
+  <p class="dl"><a href="/flowmingo/flowmingo-investigation.pdf">Download the full report (PDF, publication edition)</a></p>
+  <p>The StoryTeller map below presents the same ledger as an explorable graph — 32 nodes, 36 edges, 4 guided paths. It adds no evidence; where it and the PDF differ, the PDF governs. <a href="/flowmingo/storyteller.html">Open the StoryTeller full-screen →</a></p>
+  <iframe class="story" src="/flowmingo/storyteller.html" title="Flowmingo investigation — StoryTeller map"></iframe>
+
+  <div class="note">
+    <p><strong>About this publication.</strong> This is the publication edition of the report (2026-11-26). It differs from the auditor’s private original in three ways, all at the publisher’s direction: the conflict declaration in section 7, which recorded personal context of the person who commissioned the audit, is removed; section 8 of the original, an employer-side analysis, is removed in full and references to it are deleted; and the auditor’s right-of-reply step had not been conducted when the publisher chose to publish — the report’s own record of that step stands in its sections 2 and 7, unedited.</p>
+    <p>Flowmingo’s reply is welcome at any time and will be published here. Right of reply: 14 days. Corrections are answered within 5 working days. Contact: <a href="mailto:hello@teambotics.app">hello@teambotics.app</a>.</p>
+  </div>
+
+  <footer>
+    <p><a href="/">Verify</a> · Published by TeamBotics Inc. · Method: <a href="https://github.com/TeamboticsInc/claim-checker">Claim Checker Standard 1.0</a></p>
+  </footer>
+</div>
+</body>
+</html>
