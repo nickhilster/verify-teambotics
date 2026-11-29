@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>TechCrunch AI Graveyard Connections</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f5f2;
+        --surface: #ffffff;
+        --surface-2: #eceee8;
+        --ink: #14171a;
+        --ink-2: #3d444b;
+        --ink-3: #6b747c;
+        --line: #d6dad2;
+        --accent: #00754a;
+        --accent-soft: #dcefe5;
+        --heavy: #00754a;
+        --moderate: #8a6d1a;
+        --minimal: #9a4a12;
+        --none: #6b747c;
+        --warn-bg: #fdf3e3;
+        --warn-line: #e3c98f;
+        --warn-ink: #5c4303;
+        --danger: #b02a1e;
+        --danger-soft: rgba(176,42,30,.10);
+        --shadow: 0 1px 2px rgba(20,23,26,.06), 0 8px 24px rgba(20,23,26,.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1113;
+          --surface: #171a1d;
+          --surface-2: #1e2226;
+          --ink: #eceee9;
+          --ink-2: #c3c9cd;
+          --ink-3: #8d969d;
+          --line: #2c3136;
+          --accent: #35c48d;
+          --accent-soft: #16382a;
+          --heavy: #35c48d;
+          --moderate: #d9b45b;
+          --minimal: #e08a4c;
+          --none: #8d969d;
+          --warn-bg: #2b2110;
+          --warn-line: #5c4a1e;
+          --warn-ink: #ecd9a0;
+          --danger: #e0786a;
+          --danger-soft: rgba(224,120,106,.14);
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 72px; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+      a:hover { text-decoration-thickness: 2px; }
+      button, [role="button"], select, summary { min-height: 2.25rem; }
+
+      /* ---------- Lede ---------- */
+      .lede { padding: 40px 0 8px; border-bottom: 3px solid var(--ink); }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--accent); font-weight: 600; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 800; font-size: clamp(34px, 6.2vw, 58px);
+        line-height: 1.04; letter-spacing: -0.015em; margin: 0 0 18px;
+      }
+      h1 em { font-style: italic; font-weight: 600; }
+      .standfirst {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: clamp(18px, 2.6vw, 22px); line-height: 1.45;
+        color: var(--ink-2); max-width: 46em; margin: 0 0 20px;
+      }
+      .byline {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+        color: var(--ink-3); padding-bottom: 22px; line-height: 1.7;
+      }
+      .byline a { color: var(--ink-2); }
+
+      /* ---------- Verdict stats ---------- */
+      .verdict { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px 16px 14px; box-shadow: var(--shadow);
+      }
+      .stat .num {
+        font-family: "Newsreader", Georgia, serif; font-weight: 800;
+        font-size: clamp(34px, 4.6vw, 46px); line-height: 1; display: block;
+      }
+      .stat .num small { font-size: .5em; color: var(--ink-3); font-weight: 600; }
+      .stat .lbl { display: block; margin-top: 8px; font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
+      .stat.zero .num { color: var(--ink-3); }
+      @media (max-width: 720px) { .verdict { grid-template-columns: 1fr 1fr; } }
+
+      .verdict-line {
+        font-family: "Newsreader", Georgia, serif; font-size: 19px; line-height: 1.5;
+        max-width: 44em; margin: 22px 0 0;
+      }
+      .verdict-line strong { font-weight: 800; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 52px; }
+      h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 800;
+        font-size: clamp(25px, 3.6vw, 33px); line-height: 1.15; margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .sec-sub { color: var(--ink-2); max-width: 46em; margin: 0 0 22px; font-size: 15.5px; }
+      .rule { border: none; border-top: 1px solid var(--line); margin: 0 0 26px; }
+
+      /* ---------- Charts ---------- */
+      .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 760px) { .charts { grid-template-columns: 1fr; } }
+      .chart-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px 20px 12px; box-shadow: var(--shadow);
+      }
+      .chart-card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+      .chart-card p { margin: 0 0 14px; font-size: 13px; color: var(--ink-3); }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+      .chart-note { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; }
+
+      /* ---------- Disclosure ---------- */
+      .disclosure {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px;
+        padding: 22px 24px;
+      }
+      .disclosure h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: var(--warn-ink); }
+      .disclosure p { margin: 0 0 12px; color: var(--warn-ink); font-size: 15px; }
+      .disclosure blockquote {
+        margin: 0; padding: 12px 16px; border-left: 3px solid var(--warn-line);
+        font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 17px;
+        color: var(--warn-ink); background: rgba(127, 96, 20, .06);
+      }
+      .disclosure .src { font-size: 12.5px; margin: 12px 0 0; }
+
+      /* ---------- Filters ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+      .chip {
+        font-family: "Archivo", sans-serif; font-size: 13.5px; font-weight: 600;
+        padding: 8px 14px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        min-height: 36px;
+      }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .count-line { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-3); margin: 0 0 14px; }
+
+      /* ---------- Entry cards ---------- */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px 20px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      .card.hidden { display: none; }
+      .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .card h3 { font-family: "Newsreader", Georgia, serif; font-size: 23px; font-weight: 800; margin: 0; line-height: 1.15; }
+      .card .what { font-size: 13px; color: var(--ink-3); margin: 3px 0 0; }
+      .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+      .badge {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: .04em; padding: 4px 8px; border-radius: 5px; white-space: nowrap;
+      }
+      .badge.heavy { background: var(--accent-soft); color: var(--heavy); }
+      .badge.moderate { background: rgba(138,109,26,.14); color: var(--moderate); }
+      .badge.minimal { background: rgba(154,74,18,.14); color: var(--minimal); }
+      .badge.none { background: var(--surface-2); color: var(--none); }
+      .badge.group { background: var(--surface-2); color: var(--ink-2); }
+      .badge.event { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+      .badge.event.yes { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+      .badge.v-confirmed { background: var(--accent-soft); color: var(--heavy); border: 1px solid var(--heavy); }
+      .badge.v-partial { background: rgba(138,109,26,.14); color: var(--moderate); border: 1px solid var(--moderate); }
+      .badge.v-unverifiable { background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line); }
+      .badge.v-contradicted { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+      .badge.v-selfreported { background: var(--surface); color: var(--ink-2); border: 1px dashed var(--ink-3); }
+
+      /* ---------- Claim Checker standard ---------- */
+      .stat .vtag {
+        display: inline-block; margin-top: 10px; font-family: "IBM Plex Mono", monospace;
+        font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 3px 8px; border-radius: 5px;
+      }
+      .vtag.confirmed { background: var(--accent-soft); color: var(--heavy); }
+      .vtag.partial { background: rgba(138,109,26,.14); color: var(--moderate); }
+      .cc-band {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 22px 24px; box-shadow: var(--shadow); margin-top: 28px;
+      }
+      .cc-band h2 { font-size: clamp(21px, 3vw, 26px); }
+      .cc-band p { font-size: 14.5px; color: var(--ink-2); max-width: 52em; }
+      .cc-band p strong { color: var(--ink); }
+      .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 16px 0 4px; padding: 0; list-style: none; }
+      .legend li { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--ink-2); }
+      .legend .badge { margin-bottom: 6px; }
+      .legend span { display: block; line-height: 1.45; }
+      .pass-list { margin: 0; padding-left: 20px; }
+      .pass-list li { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
+      .pass-list li:last-child { margin-bottom: 0; }
+      .pass-list strong { color: var(--ink); }
+      .card .meta {
+        display: grid; grid-template-columns: auto 1fr; gap: 4px 12px;
+        margin: 14px 0 0; font-size: 13.5px;
+      }
+      .card .meta dt { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+      .card .meta dd { margin: 0; color: var(--ink-2); }
+      .card h4 {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--ink-3); margin: 16px 0 8px; font-weight: 600;
+      }
+      .examples { list-style: none; margin: 0; padding: 0; }
+      .examples li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+      .examples li:first-child { border-top: none; padding-top: 0; }
+      .examples a { font-weight: 600; color: var(--ink); text-decoration-color: var(--accent); }
+      .examples .d { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+      .examples .tone { color: var(--accent); font-weight: 600; }
+      .card .note { font-size: 13.5px; color: var(--ink-2); margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+      .card .note strong { color: var(--ink); }
+
+      /* ---------- Split ---------- */
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+      .split-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); }
+      .split-card h3 { margin: 0 0 2px; font-family: "Newsreader", Georgia, serif; font-size: 21px; font-weight: 800; }
+      .split-card .members { font-size: 13px; color: var(--ink-3); margin: 0 0 16px; }
+      .srow { margin: 0 0 12px; }
+      .srow .top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+      .srow .top b { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+      .track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+      .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+      .fill.dim { background: var(--ink-3); }
+
+      /* ---------- Striking cases ---------- */
+      .cases { display: grid; gap: 14px; }
+      .case {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px 22px; box-shadow: var(--shadow);
+        display: grid; grid-template-columns: 52px 1fr; gap: 6px 16px;
+      }
+      .case .n {
+        font-family: "Newsreader", Georgia, serif; font-weight: 800; font-size: 34px;
+        color: var(--accent); line-height: 1; grid-row: span 2;
+      }
+      .case h3 { margin: 0; font-size: 17.5px; font-weight: 700; line-height: 1.3; }
+      .case p { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-2); }
+      .case p a { font-weight: 600; }
+      @media (max-width: 560px) { .case { grid-template-columns: 1fr; } .case .n { grid-row: auto; font-size: 26px; } }
+      .counter {
+        border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px;
+        font-size: 15px; color: var(--ink-2); background: var(--surface);
+      }
+      .counter strong { color: var(--ink); }
+
+      /* ---------- Method ---------- */
+      .method { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; box-shadow: var(--shadow); }
+      .method ul { margin: 0; padding-left: 20px; }
+      .method li { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
+      .method li:last-child { margin-bottom: 0; }
+      .method strong { color: var(--ink); }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 13px; color: var(--ink-3); line-height: 1.7; }
+      footer a { color: var(--ink-2); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="lede">
+        <p class="kicker">A business-connection investigation · TechCrunch as the subject</p>
+        <h1>TechCrunch buried twelve AI ventures. It had <em>promoted</em> ten of them first.</h1>
+        <p class="standfirst">
+          TechCrunch maintains “The AI graveyard,” its running list of AI projects and
+          startups that didn’t make it — updated 14 November 2026. This investigation asks the question the list doesn’t: how many of those
+          twelve entries had TechCrunch itself previously pushed through its publication — and how many had a
+          TechCrunch event relationship, as a sponsor, a Battlefield company, or a speaker on its stages?
+        </p>
+        <p class="byline">
+          Built to Claim Checker standard · Research conducted 14–15 Nov 2026 · Subject article:
+          <a href="https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/">“The AI graveyard: a running list of projects and startups that didn’t make it”</a>,
+          TechCrunch — a running list, updated 14 Nov 2026 · Independently validated 14 Nov 2026 (EST): <strong>Cleared with exceptions</strong>, all applied in this edition ·
+          This is an investigation of TechCrunch’s connections, not an audit of the shutdown companies’ claims.
+        </p>
+      </header>
+
+      <div class="verdict" role="group" aria-label="Headline totals">
+        <div class="stat"><span class="num">10<small> / 12</small></span><span class="lbl">entries had a Moderate or Heavy prior publication push from TechCrunch — 7 of the 10 Confirmed, 3 Partially corroborated (Apple, Microsoft/Recall, Huxe)</span><span class="vtag partial">Verdict: Partially corroborated — as a classification total*</span></div>
+        <div class="stat zero"><span class="num">0<small> / 12</small></span><span class="lbl">found as a headline sponsor or partner of a TechCrunch event</span><span class="vtag partial">Verdict: Partially corroborated</span></div>
+        <div class="stat zero"><span class="num">0<small> / 12</small></span><span class="lbl">found as a Startup Battlefield participant, exhibitor, or Startup Alley company</span><span class="vtag partial">Verdict: Partially corroborated</span></div>
+        <div class="stat"><span class="num">5<small> / 12</small></span><span class="lbl">had a speaker / on-stage relationship at a TechCrunch event — all five confirmed on primary TechCrunch pages</span><span class="vtag confirmed">Verdict: Confirmed</span></div>
+      </div>
+
+      <p class="verdict-line">
+        The connection is <strong>editorial, not commercial</strong>. TechCrunch launched, funding-announced,
+        reviewed, and list-promoted most of the products it later buried — but on the evidence found, it did not
+        take their money as a Disrupt sponsor or put them through Battlefield. And the graveyard article itself
+        discloses none of the prior coverage or stage time.
+      </p>
+      <p class="verdict-line" style="font-size:15.5px; margin-top:12px;">
+        Framing, stated plainly: <strong>this audit makes no allegation that any company paid TechCrunch, and asserts
+        no motive.</strong> The absence of sponsor and Battlefield evidence is exculpatory evidence for TechCrunch,
+        and it is presented as such. *Huxe’s Moderate classification rests on one substantive article plus one
+        passing mention — that caveat travels with the 10-of-12 total wherever it is quoted. Article-count
+        magnitudes (“dozens”, “hundreds+”) are <strong>Unverifiable by design</strong> — search-index estimates,
+        never quoted as totals; every classification below rests on individually verified, hyperlinked atoms.
+      </p>
+
+      <div class="cc-band" aria-labelledby="cc-h">
+        <h2 id="cc-h">How this page is built: the Claim Checker standard</h2>
+        <p>Every factual claim on this page is an <strong>atom</strong>: captured verbatim, with its source, date,
+        and a hyperlink to the primary page, <em>before</em> any analysis. Each atom resolves to exactly one of five
+        verdicts. The researcher who generated the atoms is not the person who validated them — an independent
+        validator re-checked every primary source on 14 Nov 2026 (EST) and signed off
+        <strong>“Cleared with exceptions”</strong>; all six exceptions (E-1 to E-6) are applied in this edition and
+        listed in the <a href="#validation-h">validation record</a> below. A deliberate
+        <a href="#contra-h">contradiction pass</a> searched for evidence that would break this page’s own headline
+        findings, and its results — including the nulls — are logged, not buried.</p>
+        <ul class="legend">
+          <li><span class="badge v-confirmed">Confirmed</span><span>Verified against the primary source itself.</span></li>
+          <li><span class="badge v-partial">Partially corroborated</span><span>Supported, but bounded — e.g. a search-bounded negative: “no evidence found in search,” never proof of absence.</span></li>
+          <li><span class="badge v-selfreported">Self-reported only</span><span>Rests solely on the subject’s own statement. No atom in this audit carries this grade.</span></li>
+          <li><span class="badge v-unverifiable">Unverifiable by design</span><span>Cannot be verified as stated — e.g. search-index article-count magnitudes, quoted only as estimates.</span></li>
+          <li><span class="badge v-contradicted">Contradicted</span><span>Disproven as worded. One superseded draft wording carries this grade — kept visible in the Yupp entry, corrected, not silently overwritten.</span></li>
+        </ul>
+      </div>
+
+      <section aria-labelledby="charts-h">
+        <h2 id="charts-h">The totals</h2>
+        <p class="sec-sub">All twelve graveyard entries, classified two ways: how hard TechCrunch pushed them in print before the failure, and what kind of event relationship existed. Event tiers are kept separate — a speaker slot is not a sponsorship.</p>
+        <hr class="rule" />
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Prior publication push</h3>
+            <p>Classification of TechCrunch’s pre-failure coverage, per entry</p>
+            <svg viewBox="0 0 460 168" role="img" aria-label="Bar chart: Heavy push 5 entries, Moderate 5, Minimal 1, None found 1">
+              <g font-family="Archivo, sans-serif" font-size="13">
+                <text x="0" y="20" fill="var(--ink-2)">Heavy</text>
+                <rect x="86" y="7" width="300" height="18" rx="3" fill="var(--heavy)"></rect>
+                <text x="394" y="21" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">5</text>
+                <text x="0" y="58" fill="var(--ink-2)">Moderate</text>
+                <rect x="86" y="45" width="300" height="18" rx="3" fill="var(--moderate)"></rect>
+                <text x="394" y="59" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">5</text>
+                <text x="0" y="96" fill="var(--ink-2)">Minimal</text>
+                <rect x="86" y="83" width="60" height="18" rx="3" fill="var(--minimal)"></rect>
+                <text x="154" y="97" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">1</text>
+                <text x="0" y="134" fill="var(--ink-2)">None found</text>
+                <rect x="86" y="121" width="60" height="18" rx="3" fill="var(--none)"></rect>
+                <text x="154" y="135" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">1</text>
+              </g>
+            </svg>
+            <p class="chart-note">Heavy: OpenAI, Apple, Character.ai, Humane, Rabbit. Moderate: Relay, Ollie, Microsoft/Recall, Notion Mail, Huxe. Minimal: Yupp. None found: Figgs AI. Classification total: <strong>Partially corroborated</strong> — 7 of the 10 Confirmed, 3 Partially corroborated (Apple, Microsoft/Recall, Huxe). Huxe’s Moderate = one substantive article + one passing mention. Count magnitudes behind the classes are Unverifiable by design and are not quoted as totals.</p>
+          </div>
+          <div class="chart-card">
+            <h3>Event relationships</h3>
+            <p>Distinct tiers found across Disrupt, Early Stage, Sessions, StrictlyVC</p>
+            <svg viewBox="0 0 470 206" role="img" aria-label="Bar chart: Speaker or on-stage 5 entries, Hackathon sponsor 1, Headline sponsor 0, Battlefield or exhibitor 0, No event relationship found 7">
+              <g font-family="Archivo, sans-serif" font-size="13">
+                <text x="0" y="20" fill="var(--ink-2)">Speaker / on-stage</text>
+                <rect x="172" y="7" width="207" height="18" rx="3" fill="var(--accent)"></rect>
+                <text x="387" y="21" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">5</text>
+                <text x="0" y="58" fill="var(--ink-2)">Sponsor — hackathon tier</text>
+                <rect x="172" y="45" width="41" height="18" rx="3" fill="var(--accent)"></rect>
+                <text x="221" y="59" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">1</text>
+                <text x="0" y="96" fill="var(--ink-2)">Sponsor — headline</text>
+                <text x="172" y="97" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink-3)">0</text>
+                <text x="0" y="134" fill="var(--ink-2)">Battlefield / exhibitor</text>
+                <text x="172" y="135" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink-3)">0</text>
+                <text x="0" y="172" fill="var(--ink-2)">No event tie found</text>
+                <rect x="172" y="159" width="290" height="18" rx="3" fill="var(--none)"></rect>
+                <text x="440" y="173" text-anchor="end" font-family="IBM Plex Mono, monospace" font-weight="600" fill="#fff">7</text>
+              </g>
+            </svg>
+            <p class="chart-note">Microsoft accounts for event instances across 2 tiers: 1 speaker event (Confirmed) and the 2016 hackathon prize tier (Confirmed on DevPost); a second, 2014 hackathon instance is Partially corroborated and not counted here. OpenAI, Apple, Character.ai, and Rabbit have 1 speaker instance each (all Confirmed). The two zeros are Partially corroborated — search-bounded negatives, exculpatory for TechCrunch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="disc-h">
+        <h2 id="disc-h">What the graveyard article discloses</h2>
+        <p class="sec-sub">The full text of the 14 Nov 2026 article was checked live for any disclosure of TechCrunch’s prior coverage of, list inclusion of, or event hosting of its entries.</p>
+        <hr class="rule" />
+        <div class="disclosure">
+          <h3>Nothing about prior coverage or events <span class="badge v-confirmed" style="margin-left:6px;">Disclosure atom · Confirmed</span></h3>
+          <p>The article contains no statement disclosing that TechCrunch had previously covered these launches and fundings, promoted several of them in lists, or hosted their executives on its stages. The sole disclosure-type line in the piece is the standard affiliate line at the end:</p>
+          <blockquote>“When you purchase through links in our articles, we may earn a small commission. This doesn’t affect our editorial independence.”</blockquote>
+          <p class="src">Verified live, 15 Nov 2026, in the <a href="https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/">graveyard article</a>. No other disclosure appears.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="entries-h">
+        <h2 id="entries-h">The twelve entries, one by one</h2>
+        <p class="sec-sub">Publication push is classified Heavy (multiple launch/funding/feature articles), Moderate (1–3 substantive articles), Minimal (only failure coverage or passing mentions), or None found. Each entry carries its Claim Checker verdict badges — the grade for the publication classification, the grade for the event finding, and, where the finding is a negative, the grade for that negative. Article counts are index magnitudes (Unverifiable by design), not official totals — see method notes below.</p>
+        <hr class="rule" />
+        <div class="filters" role="group" aria-label="Filter entries">
+          <button class="chip" data-filter="all" aria-pressed="true">All 12</button>
+          <button class="chip" data-filter="heavy" aria-pressed="false">Heavy push</button>
+          <button class="chip" data-filter="moderate" aria-pressed="false">Moderate push</button>
+          <button class="chip" data-filter="low" aria-pressed="false">Minimal / none</button>
+          <button class="chip" data-filter="event" aria-pressed="false">Had an event tie</button>
+          <button class="chip" data-filter="startup" aria-pressed="false">Independent startups</button>
+          <button class="chip" data-filter="bigtech" aria-pressed="false">Big-tech parents</button>
+        </div>
+        <p class="count-line" id="count-line">Showing all 12 entries</p>
+
+        <div class="cards" id="cards">
+
+          <!-- 1 OpenAI -->
+          <article class="card" data-push="heavy" data-event="yes" data-group="bigtech">
+            <div class="card-head"><div>
+              <h3>OpenAI products</h3>
+              <p class="what">ChatGPT Atlas · Operator · DALL-E standalone · Sora · ChatGPT “super app” redesign</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge heavy">Heavy push</span>
+              <span class="badge group">Big-tech parent: OpenAI</span>
+              <span class="badge event yes">Event: speaker</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-confirmed">Event · Confirmed</span>
+              <span class="badge v-partial">No sponsor/Battlefield · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Hundreds+ OpenAI/ChatGPT articles in the index, including a standing, continually updated explainer tracking every launch <em>(magnitude: Unverifiable by design — index estimate, not a total; the Heavy classification rests on the atoms below)</em></dd>
+              <dt>Event tie</dt><dd><strong>Speaker — 1 TechCrunch-verified instance.</strong> Disrupt SF 2019, Main Stage: “Beyond AI with Sam Altman and Greg Brockman,” 3 Oct 2019. Crunchbase additionally lists Altman as a Disrupt SF speaker in 2015 and 2017. No sponsor or Battlefield evidence found.</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2025/10/21/openai-launches-an-ai-powered-browser-chatgpt-atlas/">OpenAI launches an AI-powered browser: ChatGPT Atlas</a><span class="d">21 Oct 2025 · <span class="tone">Launch coverage</span></span></li>
+              <li><a href="https://techcrunch.com/2025/01/23/openai-launches-operator-an-ai-agent-that-performs-tasks-autonomously/">OpenAI launches Operator, an AI agent that performs tasks autonomously</a><span class="d">23 Jan 2025 · <span class="tone">Launch coverage</span></span></li>
+              <li><a href="https://techcrunch.com/2025/09/30/openai-is-launching-the-sora-app-its-own-tiktok-competitor-alongside-the-sora-2-model/">OpenAI is launching the Sora app, its own TikTok competitor, alongside the Sora 2 model</a><span class="d">30 Sept 2025 · <span class="tone">Launch coverage</span></span></li>
+              <li><a href="https://techcrunch.com/2025/10/03/openais-sora-soars-to-no-1-on-the-u-s-app-store/">OpenAI’s Sora soars to No. 1 on Apple’s US App Store</a><span class="d">3 Oct 2025 · <span class="tone">Hype-tracking</span></span></li>
+              <li><a href="https://techcrunch.com/2025/04/25/chatgpt-everything-to-know-about-the-ai-chatbot/">ChatGPT: Everything you need to know about the AI chatbot</a><span class="d">Standing explainer, orig. 2023 · <span class="tone">Evergreen promotion</span></span></li>
+            </ul>
+            <p class="note">Event atom (primary source): <a href="https://techcrunch.com/2019/08/12/techcrunch-disrupt-sf-2019-agenda/">Disrupt SF 2019 agenda</a> — “Beyond AI with Sam Altman (OpenAI) and Greg Brockman (OpenAI),” Main Stage, 3 Oct 2019. Speaker tier only; no sponsor or Battlefield record found (Partially corroborated — search-bounded negative). DALL-E standalone and the “super app” redesign are covered within OpenAI’s overall coverage and the ChatGPT explainer rather than in confirmed separate launch articles, so this entry is counted at the OpenAI-collective level.</p>
+          </article>
+
+          <!-- 2 Apple -->
+          <article class="card" data-push="heavy" data-event="yes" data-group="bigtech">
+            <div class="card-head"><div>
+              <h3>Apple — Siri AI</h3>
+              <p class="what">Apple Intelligence Siri, delayed</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge heavy">Heavy push</span>
+              <span class="badge group">Big-tech parent: Apple</span>
+              <span class="badge event yes">Event: speaker</span>
+              <span class="badge v-partial">Publication · Partially corroborated</span>
+              <span class="badge v-confirmed">Event · Confirmed</span>
+              <span class="badge v-partial">No sponsor/Battlefield · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Hundreds+ Apple / Apple Intelligence articles; full WWDC keynote coverage plus a standing explainer <em>(magnitude: Unverifiable by design — index estimate, not a total)</em>. Publication verdict Partially corroborated overall; the WWDC keynote atom below is Confirmed.</dd>
+              <dt>Event tie</dt><dd><strong>Speaker — 1 verified instance.</strong> Disrupt 2023: Lisa Jackson, “Making Sustainability a Core Value at Apple,” 19 Sept 2023. No sponsor/Battlefield record found (Partially corroborated — search-bounded negative).</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2024/06/10/apple-gives-siri-a-makeover/">Apple gives Siri an AI makeover</a><span class="d">10 Jun 2024 · <span class="tone">WWDC keynote coverage</span> — Siri presented as “more natural, more relevant and more personal”</span></li>
+              <li><a href="http://techcrunch.com/2024/09/09/what-is-apple-intelligence-when-is-coming-and-who-will-get-it">Apple Intelligence: Everything you need to know about Apple’s AI model and services</a><span class="d">First published 9 Sept 2024 · <span class="tone">Standing explainer</span></span></li>
+              <li><a href="https://techcrunch.com/2026/06/08/apple-gives-siri-its-own-dedicated-app/">Apple gives Siri its own dedicated app</a><span class="d">8 Jun 2026 · <span class="tone">WWDC 2026 keynote coverage</span></span></li>
+              <li><a href="https://techcrunch.com/2026/07/14/apple-opens-its-new-siri-ai-to-everyone-with-the-ios-27-public-beta/">Apple opens its new Siri AI to everyone with the iOS 27 public beta</a><span class="d">14 Jul 2026 · <span class="tone">Launch coverage</span></span></li>
+            </ul>
+            <p class="note">Later delay and settlement coverage was critical, but it followed two years of keynote and explainer push. The Disrupt speaker role was a corporate sustainability session, unrelated to Siri — a speaker tie, <strong>not</strong> a sponsor partnership. Source: <a href="https://techcrunch.com/2023/09/12/apples-lisa-jackson-will-discuss-sustainability-at-techcrunch-disrupt-2023/">TechCrunch, 12 Sept 2023</a>.</p>
+          </article>
+
+          <!-- 3 Character.ai -->
+          <article class="card" data-push="heavy" data-event="yes" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Character.ai</h3>
+              <p class="what">Interactive chatbot platform · filed for bankruptcy Oct 2026</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge heavy">Heavy push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event yes">Event: speaker — Disrupt 2025</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-confirmed">Event · Confirmed</span>
+              <span class="badge v-partial">No sponsor/Battlefield · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Dozens of articles in the index <em>(magnitude: Unverifiable by design)</em>: launch/install, growth, and feature coverage through 2023, before later critical, safety, and Google-deal coverage</dd>
+              <dt>Event tie</dt><dd><strong>Speaker — 1 instance.</strong> Disrupt 2025, Day 3, AI Stage: “AI That Talks Back: Character.AI in the Spotlight,” with CEO Karandeep Anand, 29 Oct 2025. No sponsor/Battlefield evidence found.</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2023/05/31/character-ai-the-a16z-backed-chatbot-startup-TOPs-1-7m-installs-in-first-week/">Character.AI, the a16z-backed chatbot startup, tops 1.7M installs in first week</a><span class="d">31 May 2023 · <span class="tone">Launch-success coverage</span> — notes the $150M Series A at a $1B valuation</span></li>
+              <li><a href="https://techcrunch.com/2023/09/11/ai-app-character-ai-is-catching-up-to-chatgpt-in-the-u-s/">AI app Character.ai is catching up to ChatGPT in the US</a><span class="d">11 Sept 2023 · <span class="tone">Growth / hype coverage</span></span></li>
+              <li><a href="https://techcrunch.com/2023/10/11/character-ai-introduces-group-chats-where-people-and-multiple-ais-can-talk-to-each-other/">Character.AI introduces group chats where people and multiple AIs can talk to each other</a><span class="d">11 Oct 2023 · <span class="tone">Product announcement</span></span></li>
+            </ul>
+            <p class="note"><strong>Striking case.</strong> TechCrunch gave the sitting CEO a spotlight stage slot roughly a year before the <a href="https://techcrunch.com/2026/10/13/just-5-years-in-interactive-chatbot-platform-character-ai-files-for-bankruptcy/">Oct 2026 bankruptcy</a>. The graveyard article does not disclose this. Event source: <a href="https://techcrunch.com/2025/10/29/techcrunch-disrupt-2025-day-3/">Disrupt 2025 Day 3, TechCrunch</a>.</p>
+          </article>
+
+          <!-- 4 Relay -->
+          <article class="card" data-push="moderate" data-event="no" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Relay</h3>
+              <p class="what">Workflow automation, founder Jacob Bank · shut Aug 2026</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge moderate">Moderate push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Single digits relevant: 2 substantive pre-shutdown articles, plus the shutdown article</dd>
+              <dt>Event tie</dt><dd>No evidence found in search for Disrupt, Battlefield, Startup Alley, Early Stage, Sessions, or StrictlyVC</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2022/10/12/after-selling-his-last-startup-to-google-this-founder-now-wants-to-automate-mundane-tasks-with-relay/">After selling his last startup to Google, this founder now wants to automate mundane tasks with Relay</a><span class="d">12 Oct 2022 · <span class="tone">Launch + funding</span> — $5M seed led by Khosla Ventures</span></li>
+              <li><a href="https://techcrunch.com/2023/10/11/relay-a16z-zapier-google/">Backed by a16z, Relay races to market with Zapier in its crosshairs</a><span class="d">11 Oct 2023 · <span class="tone">Public launch + funding</span> — further $3.1M led by a16z</span></li>
+            </ul>
+            <p class="note">Shutdown follow-up (not prior push): “AI automation startup Relay shuts down, staff joins Google’s Chrome team,” 17 Aug 2026, via the <a href="https://techcrunch.com/tag/relay/feed/">Relay tag feed</a>. Careful with the name: this is Jacob Bank’s Relay — not Relay fintech or Relay parcels. “Rlay,” which launched in Battlefield at Disrupt Berlin, is a <strong>different company</strong> and is not counted — that exclusion is Confirmed and was re-tested in the contradiction pass.</p>
+          </article>
+
+          <!-- 5 Ollie -->
+          <article class="card" data-push="moderate" data-event="no" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Ollie</h3>
+              <p class="what">Privacy-focused family assistant · shut 6 Nov 2026</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge moderate">Moderate push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Single digits: 1 substantive profile/funding article + 1 hype/list inclusion — both Sept–Oct 2026 — plus the shutdown article</dd>
+              <dt>Event tie</dt><dd>No evidence found in search</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2026/09/03/ollie-is-betting-privacy-can-win-the-ai-assistant-race/">Ollie is betting its focus on privacy can help it win the AI assistant race</a><span class="d">3 Sept 2026 · <span class="tone">Profile</span> — interview with CEO Bill Lennon; $7.5M Khosla seed and SOC 2 status reported, with hands-on testing notes</span></li>
+              <li><a href="https://techcrunch.com/2026/10/10/all-the-ai-agents-that-can-live-in-your-text-messages/">Here are the top AI agents that can live in your text messages</a><span class="d">10 Oct 2026 · <span class="tone">Hype / list inclusion</span> — Ollie among “the most notable options,” SOC 2 differentiator repeated</span></li>
+            </ul>
+            <p class="note"><strong>Striking case on timing.</strong> Shutdown announced 30 Oct 2026 — about two months after the profile: <a href="https://techcrunch.com/2026/10/30/ollie-a-privacy-focused-ai-assistant-is-shutting-down/">“Ollie, a privacy-focused AI assistant, is shutting down.”</a> Validator observation, Confirmed on side-by-side reading: the graveyard’s Ollie text is near-verbatim to the Oct 2026 list article’s Ollie section — the same description and SOC 2 framing, carried into the graveyard with no disclosure of the September profile or October list inclusion.</p>
+          </article>
+
+          <!-- 6 Microsoft -->
+          <article class="card" data-push="moderate" data-event="yes" data-group="bigtech">
+            <div class="card-head"><div>
+              <h3>Microsoft — Recall</h3>
+              <p class="what">Windows Recall feature</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge moderate">Moderate push (Recall)</span>
+              <span class="badge group">Big-tech parent: Microsoft</span>
+              <span class="badge event yes">Event: speaker + hackathon sponsor</span>
+              <span class="badge v-partial">Publication · Partially corroborated</span>
+              <span class="badge v-confirmed">Event: speaker · Confirmed</span>
+              <span class="badge v-confirmed">Event: hackathon prize sponsor 2016 · Confirmed</span>
+              <span class="badge v-confirmed">Not a Disrupt 2025 headline sponsor · Confirmed</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Moderate for Recall specifically (Heavy for Microsoft generally): a Build launch roundup, then delay/privacy follow-ups. Tone turned critical almost immediately — launch coverage, not sustained hype</dd>
+              <dt>Event tie</dt><dd><strong>2 tiers, kept separate.</strong> Speaker (Confirmed): CTO Kevin Scott, “Inside Microsoft’s AI Bet,” Disrupt 2025. Hackathon prize sponsor (Confirmed on DevPost): Disrupt NY 2016. A further 2014 hackathon instance rests on a third-party GitHub README only — Partially corroborated, footnoted below, not load-bearing. Microsoft is <strong>not</strong> a Disrupt 2025 headline sponsor (Confirmed — see the exculpatory atom below). No Battlefield record found (Partially corroborated).</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2024/05/21/microsoft-build-2024-windows-ai-operating-system-copilot-plus-pcs/">Microsoft wants to bring generative AI to the forefront of Windows — and the PCs running it</a><span class="d">21 May 2024 · <span class="tone">Build 2024 launch roundup</span> — live headline, per validator exception E-3; dedicated, largely descriptive Recall section</span></li>
+            </ul>
+            <p class="note">Event sources: <a href="https://techcrunch.com/2025/10/21/the-full-techcrunch-disrupt-stage-revealed-where-the-future-of-tech-breaks-first/">Disrupt 2025 stage reveal</a> (Kevin Scott) · <a href="https://disruptny2016.devpost.com/updates/5357-disrupt-ny-sponsor-prize-details">Disrupt NY 2016 hackathon sponsor-prize listing</a> (Microsoft Office Apps / Office 365 Connectors contests). <strong>Exculpatory atom — Confirmed:</strong> the <a href="https://techcrunch.com/2025/10/17/together-we-make-disrupt-unforgettable-thank-you-to-our-sponsors/">Disrupt 2025 sponsor thank-you page</a>, read in full, names SymphonyAI, Pebl, SAP, J.P. Morgan and MongoDB (Battlefield) — Microsoft and every other graveyard entry are absent. <em>Footnote (validator exception E-4):</em> a 2014 instance, “Microsoft — Best in Azure Award,” rests on a <a href="https://github.com/ismaelc/ConcurDisrupt/blob/HEAD/README.md">third-party GitHub README</a> only — Partially corroborated, not load-bearing. Whether the hackathon sponsorship was paid in cash or in-kind/API prizes could not be verified.</p>
+          </article>
+
+          <!-- 7 Notion Mail -->
+          <article class="card" data-push="moderate" data-event="no" data-group="bigtech">
+            <div class="card-head"><div>
+              <h3>Notion Mail</h3>
+              <p class="what">Notion’s AI email client · shut 25 Jun 2026</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge moderate">Moderate push (Mail)</span>
+              <span class="badge group">Big-tech parent: Notion</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Moderate for Notion Mail (Heavy for Notion generally): the validated atoms are the pre-launch scoop and the launch article below</dd>
+              <dt>Event tie</dt><dd>No evidence found in search at the Notion level — no Disrupt speaker, sponsor, or Battlefield listing found for Ivan Zhao / Notion. Weak secondary blogs claiming Notion operators at Disrupt 2026 were not TechCrunch sources and are not counted.</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2024/10/24/notions-email-product-is-nearing-launch/">Notion’s email product is nearing launch</a><span class="d">24 Oct 2024 · <span class="tone">Scoop / pre-launch</span></span></li>
+              <li><a href="https://techcrunch.com/2025/04/15/notion-releases-its-ai-driven-email-inbox/">Notion releases an AI-powered email client for Gmail</a><span class="d">15 Apr 2025 · <span class="tone">Launch coverage</span></span></li>
+            </ul>
+            <p class="note">Shutdown: <a href="https://techcrunch.com/2026/06/25/notion-mail-shuts-down-amid-agent-takeover/">“Notion Mail shuts down amid agent takeover,”</a> 25 Jun 2026.</p>
+          </article>
+
+          <!-- 8 Humane -->
+          <article class="card" data-push="heavy" data-event="no" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Humane AI Pin</h3>
+              <p class="what">Humane’s wearable AI device</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge heavy">Heavy push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Dozens of articles in the index <em>(magnitude: Unverifiable by design)</em>: two $100M funding articles, runway hype, and launch coverage — roughly three years of push before the critical reviews. Heavy is Confirmed on funding/launch volume; the tone was mixed, not uniformly promotional.</dd>
+              <dt>Event tie</dt><dd>No evidence found in search for a Disrupt, Battlefield, or Sessions speaker, sponsor, or exhibitor role. Its famous pre-launch stages were TED and Paris Fashion Week — not TechCrunch.</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2021/09/01/humane-a-stealthy-hardware-and-software-startup-co-founded-by-an-ex-apple-designer-and-engineer-raises-100m/">Humane, a stealthy hardware and software startup co-founded by an ex-Apple designer and engineer, raises $100M</a><span class="d">1 Sept 2021 · <span class="tone">Funding coverage</span> — Series B, pre-product</span></li>
+              <li><a href="https://techcrunch.com/2023/03/08/humane-the-secretive-ai-startup-founded-by-ex-apple-employees-raises-another-100m/">Humane, a secretive AI startup founded by ex-Apple employees, raises another $100M</a><span class="d">8 Mar 2023 · <span class="tone">Funding coverage</span> — Series C, $230M total</span></li>
+              <li><a href="https://techcrunch.com/2023/09/30/humanes-ai-pin-debuts-on-the-paris-runway/?utm_source=nofil.beehiiv.com&utm_medium=newsletter&utm_campaign=a-world-of-wearables-lies-ahead&guccounter=1">Humane’s ‘Ai Pin’ debuts on the Paris runway</a><span class="d">30 Sept 2023 · <span class="tone">Hype coverage</span></span></li>
+              <li><a href="https://techcrunch.com/2023/11/09/humanes-ai-pin/">Humane’s Ai Pin promises an ‘ambient computing’ future for $699 (plus $24 a month)</a><span class="d">9 Nov 2023 · <span class="tone">Launch coverage</span></span></li>
+            </ul>
+            <p class="note">TechCrunch’s later review coverage (Apr–May 2024) was critical — but only after the funding, hype, and launch run.</p>
+          </article>
+
+          <!-- 9 Rabbit -->
+          <article class="card" data-push="heavy" data-event="yes" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Rabbit R1</h3>
+              <p class="what">Rabbit’s handheld AI gadget</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge heavy">Heavy push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event yes">Event: speaker — StrictlyVC</span>
+              <span class="badge v-confirmed">Publication · Confirmed</span>
+              <span class="badge v-confirmed">Event · Confirmed</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Multiple launch, hands-on, and hype pieces, Jan–May 2024, before and alongside critical review coverage</dd>
+              <dt>Event tie</dt><dd><strong>Speaker — 1 instance.</strong> StrictlyVC Los Angeles, 29 Feb 2024: founder/CEO Jesse Lyu on the official TechCrunch event speakers page — about six weeks after the CES unveiling TechCrunch had hyped. Not a sponsor or Battlefield role.</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2024/01/19/forget-apple-vision-pro-rabbit-r1-is-2024s-most-exciting-launch-yet/">Forget Apple Vision Pro — rabbit r1 is 2024’s most exciting launch yet</a><span class="d">19 Jan 2024 · <span class="tone">Opinion / hype</span> — CES launch</span></li>
+              <li><a href="https://techcrunch.com/2024/04/24/rabbits-r1-is-a-little-ai-gadget-that-grows-on-you/">Rabbit’s R1 is a little AI gadget that grows on you</a><span class="d">24 Apr 2024 · <span class="tone">Launch-event hands-on</span> — largely warm: “Hardware can be fun again”</span></li>
+              <li><a href="https://techcrunch.com/2024/05/05/the-rabbit-r1-shipped-half-baked-but-thats-kind-of-the-point/">The Rabbit r1 shipped half-baked, but that’s kind of the point</a><span class="d">5 May 2024 · <span class="tone">Review</span> — critical on the product, sympathetic to the company</span></li>
+            </ul>
+            <p class="note"><strong>Striking case.</strong> The graveyard now describes the R1 as “another heavily hyped AI device” — without noting TechCrunch was part of that hype, in print and on its StrictlyVC stage. Event source: <a href="https://techcrunch.com/events/strictlyvc-los-angeles/speakers/">StrictlyVC Los Angeles speakers page</a>.</p>
+          </article>
+
+          <!-- 10 Huxe -->
+          <article class="card" data-push="moderate" data-event="no" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Huxe</h3>
+              <p class="what">Audio news/research app from former NotebookLM devs</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge moderate">Moderate push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-partial">Publication · Partially corroborated</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>Single digits: 1 substantive launch/funding article + a passing mention in a Google assistant roundup, plus shutdown and Apple acqui-hire articles. The Moderate grade is Partially corroborated precisely because it rests on that one substantive article plus the passing mention — the caveat that travels with the 10-of-12 headline total.</dd>
+              <dt>Event tie</dt><dd>No evidence found in search</dd>
+            </dl>
+            <h4>TechCrunch coverage before the graveyard</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2025/09/23/former-notebooklm-devs-new-app-huxe-taps-audio-to-help-you-with-news-and-research/">Former NotebookLM devs’ new app, Huxe, taps audio to help you with news and research</a><span class="d">23 Sept 2025 · <span class="tone">Launch + funding</span> — $4.6M from Conviction, Dylan Field, Jeff Dean</span></li>
+              <li><a href="https://techcrunch.com/2025/12/16/google-tests-an-email-based-productivity-assistant/">Google tests an email-based productivity assistant</a><span class="d">16 Dec 2025 · <span class="tone">Passing mention</span> as a comparable product</span></li>
+            </ul>
+            <p class="note">After the push: <a href="https://techcrunch.com/2026/05/22/audio-generation-app-huxe-founded-by-former-notebooklm-developers-shuts-down/">shutdown, 22 May 2026</a>, then <a href="https://techcrunch.com/2026/10/10/apple-discloses-deal-to-hire-team-and-license-tech-from-personalized-podcast-startup-huxe/">Apple hire/license deal, 10 Oct 2026</a>.</p>
+          </article>
+
+          <!-- 11 Yupp -->
+          <article class="card" data-push="low" data-event="no" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Yupp</h3>
+              <p class="what">AI model-comparison platform</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge minimal">Minimal push</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-partial">Publication · Partially corroborated</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>No pre-shutdown launch or funding coverage found. The only substantive TechCrunch piece is the shutdown article itself, which reports the $33M raise retrospectively; one later passing retrospective mention appears in a Design Arena article, 3 Aug 2026.</dd>
+              <dt>Event tie</dt><dd>No evidence found in search (Partially corroborated)</dd>
+            </dl>
+            <h4>The substantive TechCrunch coverage found</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2026/03/31/yupp-ai-shuts-down-33m-a16z-crypto-chris-dixon/">Yupp shuts down after raising $33M from a16z crypto’s Chris Dixon</a><span class="d">31 Mar 2026 · <span class="tone">Failure coverage</span> — the raise appears here for the first time</span></li>
+            </ul>
+            <p class="note"><strong>Counter-example.</strong> A $33M a16z-crypto-backed startup reaches the graveyard with, on this search, essentially no prior TechCrunch promotion at all.</p>
+            <p class="note"><span class="badge v-contradicted">Correction record · E-5</span> An earlier research draft worded this as “the shutdown article is Yupp’s only TechCrunch coverage,” full stop. That literal wording was <strong>Contradicted</strong> by the 3 Aug 2026 Design Arena passing mention. The corrected wording above replaces it — visibly, not silently — and the Minimal classification is unchanged.</p>
+          </article>
+
+          <!-- 12 Figgs AI -->
+          <article class="card" data-push="low" data-event="no" data-group="startup">
+            <div class="card-head"><div>
+              <h3>Figgs AI</h3>
+              <p class="what">AI character platform, 2023–24</p>
+            </div></div>
+            <div class="badges">
+              <span class="badge none">None found</span>
+              <span class="badge group">Independent startup</span>
+              <span class="badge event">No event tie found</span>
+              <span class="badge v-partial">Publication · Partially corroborated</span>
+              <span class="badge v-partial">Event: none found · Partially corroborated</span>
+            </div>
+            <dl class="meta">
+              <dt>Coverage</dt><dd>No TechCrunch article about Figgs AI before the graveyard list was found. A site search for “Figgs AI” on TechCrunch returned only the graveyard article itself (both its Oct and Nov versions) — on this evidence, the platform shut before TechCrunch ever covered it. Partially corroborated: a search-bounded negative, not proof of absence.</dd>
+              <dt>Event tie</dt><dd>No evidence found in search</dd>
+            </dl>
+            <h4>The only TechCrunch coverage found</h4>
+            <ul class="examples">
+              <li><a href="https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/">The AI graveyard: a running list of projects and startups that didn’t make it</a><span class="d">14 Nov 2026 · <span class="tone">The graveyard itself</span></span></li>
+            </ul>
+            <p class="note"><strong>Counter-example.</strong> Per the graveyard, Figgs AI had 1M+ users — and still no prior TechCrunch promotion was found. The graveyard is not purely a list of TechCrunch’s own former protégés.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section aria-labelledby="split-h">
+        <h2 id="split-h">Big-tech parents vs. independent startups</h2>
+        <p class="sec-sub">The split matters: big-tech stage presence at Disrupt is expected and would distort the startup picture. Reported separately, the sponsorship and Battlefield picture is zero in <em>both</em> groups — only the speaker tier differs. Publication totals are Partially corroborated as classifications (7 of the 10 counted entries Confirmed, 3 Partially corroborated — Apple, Microsoft/Recall, Huxe); every zero in this section is Partially corroborated (search-bounded, exculpatory).</p>
+        <hr class="rule" />
+        <div class="split">
+          <div class="split-card">
+            <h3>Big-tech parents — 4 entries</h3>
+            <p class="members">OpenAI · Apple · Microsoft · Notion</p>
+            <div class="srow"><div class="top"><span>Moderate or Heavy prior push</span><b>4 / 4</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+            <div class="srow"><div class="top"><span>Speaker / on-stage tie</span><b>3 / 4</b></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+            <div class="srow"><div class="top"><span>Sponsor — hackathon tier only</span><b>1 / 4</b></div><div class="track"><div class="fill" style="width:25%"></div></div></div>
+            <div class="srow"><div class="top"><span>Headline sponsor / partner</span><b>0 / 4</b></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+            <div class="srow"><div class="top"><span>Battlefield / exhibitor</span><b>0 / 4</b></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+            <div class="srow"><div class="top"><span>No event relationship found</span><b>1 / 4</b></div><div class="track"><div class="fill dim" style="width:25%"></div></div></div>
+          </div>
+          <div class="split-card">
+            <h3>Independent startups — 8 entries</h3>
+            <p class="members">Character.ai · Relay · Ollie · Humane · Rabbit · Huxe · Yupp · Figgs AI</p>
+            <div class="srow"><div class="top"><span>Moderate or Heavy prior push</span><b>6 / 8</b></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+            <div class="srow"><div class="top"><span>No meaningful prior push</span><b>2 / 8</b></div><div class="track"><div class="fill dim" style="width:25%"></div></div></div>
+            <div class="srow"><div class="top"><span>Speaker / on-stage tie</span><b>2 / 8</b></div><div class="track"><div class="fill" style="width:25%"></div></div></div>
+            <div class="srow"><div class="top"><span>Sponsor / partner, any tier found</span><b>0 / 8</b></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+            <div class="srow"><div class="top"><span>Battlefield / exhibitor</span><b>0 / 8</b></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+            <div class="srow"><div class="top"><span>No event relationship found</span><b>6 / 8</b></div><div class="track"><div class="fill dim" style="width:75%"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cases-h">
+        <h2 id="cases-h">The striking cases</h2>
+        <p class="sec-sub">No Battlefield-to-graveyard pipeline was found — none of the twelve was a Battlefield or Startup Alley participant, and that claim should not be made. The real pattern is stage spotlights and print reversals.</p>
+        <hr class="rule" />
+        <div class="cases">
+          <div class="case">
+            <span class="n">1</span>
+            <h3>Character.ai — Disrupt spotlight to bankruptcy in about twelve months, undisclosed</h3>
+            <p>CEO Karandeep Anand was given an AI Stage spotlight at <a href="https://techcrunch.com/2025/10/29/techcrunch-disrupt-2025-day-3/">Disrupt 2025 (29 Oct 2025)</a>; the company filed Chapter 11 in October 2026. Neither the <a href="https://techcrunch.com/2026/10/13/just-5-years-in-interactive-chatbot-platform-character-ai-files-for-bankruptcy/">bankruptcy article</a> nor the graveyard entry discloses the Disrupt spotlight.</p>
+          </div>
+          <div class="case">
+            <span class="n">2</span>
+            <h3>Ollie — the fastest print reversal</h3>
+            <p>TechCrunch <a href="https://techcrunch.com/2026/09/03/ollie-is-betting-privacy-can-win-the-ai-assistant-race/">profiled Ollie</a> on 3 Sept 2026 (“betting its focus on privacy can help it win”) and included it in a <a href="https://techcrunch.com/2026/10/10/all-the-ai-agents-that-can-live-in-your-text-messages/">“top AI agents” list</a> in October. Shutdown was announced 30 Oct, effective 6 Nov; the graveyard followed on 14 Nov. No disclosure of the September/October promotion appears in the graveyard entry.</p>
+          </div>
+          <div class="case">
+            <span class="n">3</span>
+            <h3>Rabbit — the hype-and-event double</h3>
+            <p>An opinion piece called the R1 <a href="https://techcrunch.com/2024/01/19/forget-apple-vision-pro-rabbit-r1-is-2024s-most-exciting-launch-yet/">“2024’s most exciting launch yet”</a> (19 Jan 2024); CEO Jesse Lyu then spoke at <a href="https://techcrunch.com/events/strictlyvc-los-angeles/speakers/">StrictlyVC Los Angeles</a> (29 Feb 2024), followed by a sympathetic hands-on and review run. The R1 now sits in TechCrunch’s own graveyard as “another heavily hyped AI device” — without noting TechCrunch was part of that hype.</p>
+          </div>
+          <div class="counter">
+            <strong>The counter-examples keep the finding honest.</strong> Yupp ($33M a16z-crypto seed) and Figgs AI (1M+ users, per the graveyard) appear on the list with, on this search, essentially no prior TechCrunch promotion at all. And seven of the twelve entries had no event relationship found. The story is not that TechCrunch buried its own event partners — it is that its <em>editorial</em> promotion preceded most of these failures, and the graveyard doesn’t say so.
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contra-h">
+        <h2 id="contra-h">The contradiction pass — logged</h2>
+        <p class="sec-sub">Before validation, deliberate searches were run to <em>break</em> this audit’s two headline theses — that no sponsor or Battlefield record exists, and that Yupp and Figgs AI had no meaningful prior push. The results, including the nulls, are part of the record.</p>
+        <hr class="rule" />
+        <div class="method">
+          <ul class="pass-list">
+            <li><strong>Sponsor / Battlefield searches</strong> were run for Character.ai, Humane, Rabbit, Notion, Relay, Ollie, Huxe, Yupp and Figgs AI. All returned null for the target record.</li>
+            <li><strong>Pre-shutdown coverage searches</strong> for Yupp and Figgs AI returned null for any launch, funding, review, or list article — with one exception, next item.</li>
+            <li><strong>Exception 1 — “Rlay”:</strong> a Battlefield company at Disrupt Berlin (2018) surfaced in Relay searches. It is a different company from Jacob Bank’s Relay — Confirmed — and is excluded.</li>
+            <li><strong>Exception 2 — the Yupp Design Arena mention:</strong> a passing retrospective mention (3 Aug 2026) contradicted the draft’s literal “only the shutdown article” wording. The wording was corrected (exception E-5); the Minimal classification did not change.</li>
+            <li><strong>Primary-page check:</strong> the Disrupt 2025 sponsor thank-you page was read in full, not just searched — Microsoft and all other entries are absent from it (Confirmed).</li>
+            <li><strong>Thesis verdicts: Partially corroborated.</strong> That is the strongest grade a search-bounded negative can honestly carry, and it is the grade the two zeros at the top of this page carry.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="validation-h">
+        <h2 id="validation-h">Independent validation record</h2>
+        <p class="sec-sub">Generator ≠ validator. An independent validator who did not generate the research re-checked every primary source on 14 Nov 2026 (EST).</p>
+        <hr class="rule" />
+        <div class="method">
+          <ul class="pass-list">
+            <li><strong>Sign-off: Cleared with exceptions.</strong> Six exceptions were raised; all six are applied in this edition:</li>
+            <li><strong>E-1</strong> — the graveyard is a running list; its date is stated as “updated 14 Nov 2026” throughout.</li>
+            <li><strong>E-2</strong> — an unverifiable preview citation was dropped rather than carried.</li>
+            <li><strong>E-3</strong> — the Microsoft Recall atom uses the article’s live headline (“Microsoft wants to bring generative AI to the forefront of Windows — and the PCs running it”), not a superseded one.</li>
+            <li><strong>E-4</strong> — the 2014 Microsoft hackathon atom was downgraded to Partially corroborated and footnoted; it is not load-bearing.</li>
+            <li><strong>E-5</strong> — the Yupp wording was corrected after its literal form was Contradicted (see the correction record in the Yupp entry).</li>
+            <li><strong>E-6</strong> — the search-bounded formulation (“no evidence found in search”) is kept throughout; no negative on this page is stated as proof of absence.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="method-h">
+        <h2 id="method-h">Method &amp; limits</h2>
+        <p class="sec-sub">What this investigation can and cannot stand behind.</p>
+        <hr class="rule" />
+        <div class="method">
+          <ul>
+            <li><strong>Claim Checker method:</strong> claims were captured verbatim — headline, source, date, URL — before analysis; every claim resolves to one of the five verdicts defined at the top of this page; the generator and the validator are different passes, and the validator’s exceptions are published, not just applied.</li>
+            <li><strong>Framing:</strong> nothing in this audit alleges that any company paid TechCrunch, and no motive is asserted. On the commercial-tie question, the evidence found runs in TechCrunch’s favour and is presented as such; on the editorial question, TechCrunch’s own archive is the record.</li>
+            <li><strong>Searches:</strong> publication and event research ran as <em>site:techcrunch.com</em> and TechCrunch-event searches on the web index, 14–15 Nov 2026. The graveyard article and the Disrupt 2025 sponsor page were verified live; everything else is index-sourced.</li>
+            <li><strong>Article counts are approximate magnitudes only.</strong> TechCrunch search and tag indexes do not return reliable totals — they return duplicates and unrelated same-name companies (three different “Relays” appear) and paginate inconsistently. “Single digits / dozens / hundreds+” are index-based estimates, not official totals.</li>
+            <li><strong>Negatives are “no evidence found in search,” not proof of absence.</strong> Complete historical Disrupt sponsor lists for every year were not exhaustively audited — only Disrupt 2025’s was verified in full. A sponsor, Battlefield, or speaker negative means the search found nothing, not that nothing exists.</li>
+            <li><strong>Tiers were kept separate throughout.</strong> A speaker appearance is never counted as a paid sponsor partnership. Microsoft’s sponsorship sits at the hackathon prize/API tier only, and whether it was paid in cash or in-kind/API prizes could not be verified from the DevPost/GitHub listings.</li>
+            <li><strong>Event level is stated per entry.</strong> For products (Recall, Notion Mail, Siri AI, the OpenAI products), event relationships are reported at the parent-company level and labelled as such.</li>
+            <li><strong>OpenAI grouping:</strong> DALL-E as a standalone product and the ChatGPT “super app” redesign could not each be verified as having a separate dedicated TechCrunch launch article; they are covered within OpenAI’s Heavy overall coverage and the ChatGPT explainer, and counted at the OpenAI-collective level.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p>Investigation of TechCrunch’s prior publication and event connections to the twelve entries in
+        <a href="https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/">“The AI graveyard”</a> (TechCrunch — a running list, updated 14 Nov 2026).
+        Research conducted 14–15 Nov 2026, built to Claim Checker standard: every factual claim is an atom with verbatim capture, source, date and hyperlink, resolved to one of five verdicts, and independently validated on 14 Nov 2026 (Cleared with exceptions E-1 to E-6, all applied). This page examines TechCrunch’s connections only — it makes no allegation of payment, asserts no motive, and makes no finding about whether any shutdown company’s own claims were true.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+        var countLine = document.getElementById('count-line');
+        var labels = {
+          all: 'Showing all 12 entries',
+          heavy: 'Showing 5 entries with a Heavy prior push',
+          moderate: 'Showing 5 entries with a Moderate prior push',
+          low: 'Showing 2 entries with Minimal or no prior push found',
+          event: 'Showing 5 entries with a TechCrunch event relationship',
+          startup: 'Showing 8 independent startups',
+          bigtech: 'Showing 4 big-tech parent entries'
+        };
+        function matches(card, f) {
+          if (f === 'all') return true;
+          if (f === 'heavy') return card.getAttribute('data-push') === 'heavy';
+          if (f === 'moderate') return card.getAttribute('data-push') === 'moderate';
+          if (f === 'low') return card.getAttribute('data-push') === 'low';
+          if (f === 'event') return card.getAttribute('data-event') === 'yes';
+          if (f === 'startup') return card.getAttribute('data-group') === 'startup';
+          if (f === 'bigtech') return card.getAttribute('data-group') === 'bigtech';
+          return true;
+        }
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var f = chip.getAttribute('data-filter');
+            chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+            cards.forEach(function (card) {
+              card.classList.toggle('hidden', !matches(card, f));
+            });
+            countLine.textContent = labels[f] || '';
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
